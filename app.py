@@ -33,6 +33,11 @@ LINE_HEADERS = {
 
 
 @app.route("/", methods=['GET'])
+def healthcheck():
+    """健康檢查端點"""
+    return 'OK', 200
+
+
 def verify_signature(body, signature):
     """驗證 LINE 簽名"""
     hash_value = hmac.new(

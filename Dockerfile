@@ -18,8 +18,11 @@ RUN apt-get update && \
 # 複製需求文件
 COPY requirements.txt .
 
+# 更新构建工具，避免 Python 3.11 slim 基底内旧 pip/setuptools 的已知漏洞
+RUN python -m pip install --no-cache-dir --upgrade pip==26.2.2 setuptools==84.1.0
+
 # 安裝 Python 依賴
-RUN pip install --no-cache-dir -r requirements.txt
+RUN python -m pip install --no-cache-dir -r requirements.txt
 
 # 複製應用程式代碼
 COPY . .
